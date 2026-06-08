@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>AI Study Assistant</h1>
+
+        <form method="POST">
+
+            <select name="feature">
+
+                <option value="explain">
+                    Explain a Concept
+                </option>
+
+                <option value="summarize">
+                    Summarize Text
+                </option>
+
+                <option value="quiz">
+                    Generate Quiz Questions
+                </option>
+
+            </select>
+
+            <textarea
+                name="user_input"
+                placeholder="Enter your text..."
+                rows="8"
+            ></textarea>
+
+            <button type="submit">
+                Generate
+            </button>
+
+        </form>
+
+        {% if response %}
+
+        <div class="response">
+            <h2>Response</h2>
+            <p>{{ response }}</p>
+        </div>
+
+        {% endif %}
+
+        <div class="history">
+
+            <h2>Chat History</h2>
+
+            {% for item in history %}
+
+            <div class="card">
+                <strong>{{ item.feature }}</strong>
+
+                <p><b>Input:</b> {{ item.input }}</p>
+
+                <p><b>Output:</b> {{ item.response }}</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
